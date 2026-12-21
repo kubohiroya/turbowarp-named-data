@@ -6,7 +6,7 @@ await access('dist/extension-manifest.json');
 await access('dist/types/composition.d.ts');
 
 const files = (await readdir('dist')).sort();
-const expected = ['composition.js', 'extension-manifest.json', 'named-data.js', 'runtime-services.json', 'types'];
+const expected = ['composition.js', 'extension-manifest.json', 'named-data.js', 'named-data.startup-flags.js', 'runtime-services.json', 'types'];
 if (JSON.stringify(files) !== JSON.stringify(expected)) {
   throw new Error(`Unexpected dist contents: ${files.join(', ')}`);
 }
@@ -14,6 +14,10 @@ if (JSON.stringify(files) !== JSON.stringify(expected)) {
 const bundle = await readFile('dist/named-data.js', 'utf8');
 if (!bundle.includes('@kubohiroya/turbowarp-named-data/registry')) {
   throw new Error('Generated bundle does not contain the shared registry key.');
+}
+const variant = await readFile('dist/named-data.startup-flags.js', 'utf8');
+if (!variant.startsWith('// Name: ') || !variant.includes('// ID: kubohiroyanameddata\n') || !variant.includes(bundle)) {
+  throw new Error('dist/named-data.startup-flags.js must be the bundle wrapped with its startup flags.');
 }
 const composition = await readFile('dist/composition.js', 'utf8');
 for (const exportName of [

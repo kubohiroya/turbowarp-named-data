@@ -57,7 +57,7 @@
   "scripts": {
     "dev": "vite build --watch",
     "typecheck": "tsc --noEmit",
-    "build": "pnpm run build:extension && pnpm run build:composition && pnpm run build:types",
+    "build": "pnpm run build:extension && pnpm run build:composition && pnpm run build:types && node scripts/build-samples.mjs --variant",
     "build:extension": "vite build",
     "build:composition": "vite build --config vite.composition.config.ts",
     "build:types": "tsc --project tsconfig.build.json",
@@ -90,6 +90,15 @@
     "resourceDeclaration": {
       "schemaVersion": 1,
       "resources": []
-    }
+    },
+    "catalog": [
+      {
+        "artifact": "dist/named-data.js",
+        "variants": [
+          "dist/named-data.startup-flags.js"
+        ],
+        "dependencies": []
+      }
+    ]
   }
 }
