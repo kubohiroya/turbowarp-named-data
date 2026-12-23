@@ -487,3 +487,41 @@ it.each([['document','raw'],['structured','html'],['binary','yaml'],['asset','js
  const registry=new NamedDataRegistry();registry.registerProvider(provider('boundary',kind));
  await expect(registry.openBody({namespace:'boundary',name:'x',kind,scope:'project'},representation,{project:{}})).rejects.toMatchObject({code:'NAMED_DATA_INVALID_METADATA'});
 });
+
+it('lists only scoped metadata and invalidates stale observations without opening data', async () => {
+  const registry = new NamedDataRegistry();
+  const p = provider();
+  const a = {}, b = {}, project = {};
+  const data = new Map([[a, 'r9'], [b, 'r8'], [project, 'r7']]);
+  const stat = vi.spyOn(p, 'stat');
+  const open = vi.spyOn(p, 'openBody');
+  let name = 'runtime';
+  p.listObservationCandidates = (scope, context) => {
+    const revision = data.get(context[scope] ?? {});
+    return revision ? [{reference: {...targetReference, name, scope}, revision, observable: true, value: 'private'}] : [];
+  };
+  const registration = registry.registerProvider(p, {lifetime: 'persistent'});
+  registry.registerProvider(provider('legacy'));
+  const [item] = registry.listObservationCandidates('target', {target: a});
+  if (!item) throw Error('missing candidate');
+  expect(item).toEqual({reference: {...targetReference, name}, revision: 'r9', observable: true});
+  expect(registry.isObservationCurrent(item, {target: a})).toBe(true);
+  expect(registry.isObservationCurrent(item, {target: b})).toBe(false);
+  expect(registry.listObservationCandidates('project', {project})[0]?.revision).toBe('r7');
+  expect(() => registry.listObservationCandidates('target', {project})).toThrow(/SCOPE/);
+  name = 'other';
+  expect(registry.isObservationCurrent(item, {target: a})).toBe(false);
+  name = 'runtime';
+  data.delete(a);
+  expect(registry.isObservationCurrent(item, {target: a})).toBe(false);
+  data.set(a, 'r1');
+  expect(registry.isObservationCurrent(item, {target: a})).toBe(false);
+  const [fresh] = registry.listObservationCandidates('target', {target: a});
+  if (!fresh) throw Error('missing candidate');
+  await registry.clearSession();
+  expect(registry.isObservationCurrent(fresh, {target: a})).toBe(false);
+  await registration.unregister();
+  expect(registry.listObservationCandidates('target', {target: a})).toEqual([]);
+  expect(stat).not.toHaveBeenCalled();
+  expect(open).not.toHaveBeenCalled();
+});

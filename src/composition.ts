@@ -15,6 +15,7 @@ export {
   type NamedDataErrorCode,
   type NamedDataKind,
   type NamedDataMetadata,
+  type NamedDataObservationCandidate,
   type NamedDataProvider,
   type NamedDataProviderRegistration,
   type NamedDataReference,

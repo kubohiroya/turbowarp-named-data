@@ -92,7 +92,18 @@ export interface NamedDataBody extends NamedDataMetadata {
   release(reason?: NamedDataReleaseReason): void | Promise<void>;
 }
 
+export interface NamedDataObservationCandidate {
+  readonly reference: NamedDataReference;
+  /** Equality token for this binding, not a clock or an operation count. */
+  readonly revision: string;
+  readonly observable: boolean;
+}
+
 export interface NamedDataProvider {
+  /** Synchronous metadata only. Never open bodies, run reporters or subscribe here. */
+  listObservationCandidates?(
+    scope: NamedDataScope, context: NamedDataResolveContext
+  ): readonly NamedDataObservationCandidate[];
   readonly namespace: string;
   readonly kind: NamedDataKind;
   canResolve(reference: NamedDataReference, representation: NamedDataRepresentation): boolean;
@@ -119,6 +130,10 @@ export interface NamedDataProviderRegistration {
 }
 
 export interface NamedDataRegistryService {
+  listObservationCandidates?(
+    scope: NamedDataScope, context: NamedDataResolveContext
+  ): readonly NamedDataObservationCandidate[];
+  isObservationCurrent?(candidate: NamedDataObservationCandidate, context: NamedDataResolveContext): boolean;
   registerProvider(
     provider: NamedDataProvider,
     options?: {readonly lifetime?: 'session' | 'persistent'}
