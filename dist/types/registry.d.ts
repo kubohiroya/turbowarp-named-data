@@ -1,8 +1,11 @@
-import { type NamedDataBody, type NamedDataMetadata, type NamedDataProvider, type NamedDataProviderRegistration, type NamedDataReference, type NamedDataRegistryService, type NamedDataRepresentation, type NamedDataResolveContext } from './contract.js';
+import { type NamedDataBody, type NamedDataMetadata, type NamedDataObservationCandidate, type NamedDataProvider, type NamedDataProviderRegistration, type NamedDataReference, type NamedDataRegistryService, type NamedDataRepresentation, type NamedDataResolveContext, type NamedDataScope } from './contract.js';
 export declare class NamedDataRegistry implements NamedDataRegistryService {
     private readonly providers;
     /** Only release callbacks are retained here; body payloads are never retained. */
     private readonly handles;
+    private candidates;
+    listObservationCandidates(scope: NamedDataScope, context: NamedDataResolveContext): readonly NamedDataObservationCandidate[];
+    isObservationCurrent(candidate: NamedDataObservationCandidate, context: NamedDataResolveContext): boolean;
     registerProvider(provider: NamedDataProvider, options?: {
         readonly lifetime?: 'session' | 'persistent';
     }): NamedDataProviderRegistration;
