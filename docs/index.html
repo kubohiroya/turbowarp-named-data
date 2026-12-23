@@ -6,8 +6,6 @@
   <meta name="description" content="Visual guide for the TurboWarp-Named-Data extension: a shared named-data contract and provider registry for unsandboxed TurboWarp extensions.">
   <title>Named Data guide for TurboWarp</title>
   <link rel="canonical" href="https://kubohiroya.github.io/turbowarp-named-data/">
-  <link rel="alternate" hreflang="en" href="https://kubohiroya.github.io/turbowarp-named-data/">
-  <link rel="alternate" hreflang="ja" href="https://kubohiroya.github.io/turbowarp-named-data/ja/">
   <link rel="alternate" hreflang="x-default" href="https://kubohiroya.github.io/turbowarp-named-data/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
@@ -20,9 +18,28 @@
 #extension-block-reference code{white-space:pre-wrap}
 #extension-block-reference a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 </style>
+  <link rel="alternate" hreflang="en" href="https://kubohiroya.github.io/turbowarp-named-data/">
+  <link rel="alternate" hreflang="ja" href="https://kubohiroya.github.io/turbowarp-named-data/ja/">
+  <link rel="stylesheet" href="./assets/package-overview.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to the guide</a>
+<section class="package-overview" data-package-overview aria-labelledby="overview-purpose">
+  <div class="overview-panel">
+    <p class="overview-name">Named Data</p>
+    <h2 class="overview-purpose" id="overview-purpose">Find data by name.</h2>
+    <div class="overview-example" role="img" aria-label="Resolve a data reference to its provider. The sample checks whether the registry is available.">
+      <span class="overview-value">Name</span>
+      <span aria-hidden="true">→</span>
+      <span class="overview-value overview-result">Provider</span>
+    </div>
+  </div>
+</section>
+<div class="package-overview-guide">
+  <p>Resolve a data reference to its provider. The sample checks whether the registry is available.</p>
+  <p><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-named-data%2Fsamples%2Fregistry-availability.sb3">Try in the editor</a> · <a href="https://github.com/kubohiroya/turbowarp-named-data/blob/main/README.md">Usage and requirements</a></p>
+</div>
+
   <header class="app-bar">
     <div class="app-bar-inner">
       <a class="app-bar-brand" href="./" aria-label="Named Data guide home">
@@ -453,7 +470,6 @@ try {
 <!-- END COMPLETE BLOCK REFERENCE -->
 <!-- The shared TurboWarp Plus header. It inserts itself at the top of the
      page in a shadow root, so it cannot disturb the styles below. -->
-<script type="module"
-        src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-plus-site-header@0.2.1/dist/auto.js"></script>
 </body>
 </html>
