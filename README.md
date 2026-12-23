@@ -12,9 +12,9 @@ A shared, runtime-neutral named-data contract and registry for unsandboxed Turbo
 
 ## Runnable sample
 
-[**Open the demo in TurboWarp Editor**](https://turbowarp.org/editor?project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-named-data%2Fsamples%2Fregistry-availability.sb3) · [Download the SB3](https://kubohiroya.github.io/turbowarp-named-data/samples/registry-availability.sb3)
+[**Open the demo in TurboWarp Plus Editor**](https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-named-data%2Fsamples%2Fregistry-availability.sb3) · [Download the SB3](https://kubohiroya.github.io/turbowarp-named-data/samples/registry-availability.sb3)
 
-Select **Run without sandbox**, then **Allow**, and click the green flag.
+Click the green flag.
 Registry available is true. Stop and run again to check it again.
 
 This sample enables only its listed startup flag while constructing the extension, then restores the original global descriptor. The extension defaults remain OFF.
