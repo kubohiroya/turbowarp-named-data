@@ -6,7 +6,7 @@ await access('dist/extension-manifest.json');
 await access('dist/types/composition.d.ts');
 
 const files = (await readdir('dist')).sort();
-const expected = ['composition.js', 'extension-manifest.json', 'named-data.js', 'named-data.startup-flags.js', 'runtime-services.json', 'types'];
+const expected = ['composition.js', 'extension-manifest.json', 'extension-package.json', 'named-data.js', 'named-data.startup-flags.js', 'runtime-services.json', 'types'];
 if (JSON.stringify(files) !== JSON.stringify(expected)) {
   throw new Error(`Unexpected dist contents: ${files.join(', ')}`);
 }
