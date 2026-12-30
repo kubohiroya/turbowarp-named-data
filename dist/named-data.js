@@ -3,6 +3,9 @@
 // Description: Shared named-data references and provider registry for TurboWarp extensions.
 // By: Hiroya Kubo
 // License: MPL-2.0
+// Version: 0.10.1
+// Package: @kubohiroya/turbowarp-named-data
+// Repository: https://github.com/kubohiroya/turbowarp-named-data
 
 (function (Scratch) {
   'use strict';
